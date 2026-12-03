@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paulene | Activity 6</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Paulene's Sensor Dashboard</h1>
+      <p>ESP32 DHT11 Monitoring System</p>
+    </div>
+
+    <div class="connection">
+      <span id="connectionDot" class="status-dot offline"></span>
+      <span id="connectionText">CONNECTING...</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <div>
+        <h2>Welcome to Paulene's Dashboard</h2>
+        <p>Monitor your temperature and humidity in real time.</p>
+      </div>
+      <div class="clock-area">
+        <span>Current Date & Time</span>
+        <strong id="currentDateTime">Loading...</strong>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card">
+        <div class="card-icon">🌡️</div>
+        <div>
+          <p>Temperature</p>
+          <h3><span id="temperatureValue">--</span><small> °C</small></h3>
+          <span class="card-description">Latest sensor reading</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon">💧</div>
+        <div>
+          <p>Humidity</p>
+          <h3><span id="humidityValue">--</span><small> %</small></h3>
+          <span class="card-description">Latest sensor reading</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-icon">📊</div>
+        <div>
+          <p>Total Records</p>
+          <h3 id="totalRecords">0</h3>
+          <span class="card-description">Saved Firebase records</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Sensor Monitoring Graph</h2>
+          <p>Temperature and humidity readings for the selected date.</p>
+        </div>
+
+        <div class="date-control">
+          <label for="graphDate">Select Date</label>
+          <input type="date" id="graphDate">
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading history-heading">
+        <div>
+          <h2>Sensor History</h2>
+          <p>Recorded temperature and humidity readings.</p>
+        </div>
+
+        <div class="history-actions">
+          <div class="date-control">
+            <label for="historyDate">Select Date</label>
+            <input type="date" id="historyDate">
+          </div>
+
+          <button id="toggleHistory" class="secondary-button">
+            Hide History
+          </button>
+        </div>
+      </div>
+
+      <div id="historyContent" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Temperature</th>
+              <th>Humidity</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable">
+            <tr>
+              <td colspan="4" class="empty-row">Waiting for Firebase data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Relay Controls</h2>
+          <p>Control the two relay modules connected to the ESP32.</p>
+        </div>
+      </div>
+
+      <div class="relay-grid">
+        <article class="relay-card">
+          <div>
+            <h3>Relay 1</h3>
+            <p>GPIO 26</p>
+          </div>
+
+          <span id="relay1Status" class="relay-status">OFF</span>
+
+          <button id="relay1Button" class="relay-button">
+            Turn ON
+          </button>
+        </article>
+
+        <article class="relay-card">
+          <div>
+            <h3>Relay 2</h3>
+            <p>GPIO 27</p>
+          </div>
+
+          <span id="relay2Status" class="relay-status">OFF</span>
+
+          <button id="relay2Button" class="relay-button">
+            Turn ON
+          </button>
+        </article>
+      </div>
+
+      <p id="relayMessage" class="relay-message">
+        Relay controls are connected to the ESP32 local network.
+      </p>
+    </section>
+
+    <footer>
+      <p>Paulene Activity 6 | ESP32 DHT11 Firebase Monitoring System</p>
+    </footer>
+
+  </main>
+</body>
+</html>
