@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paulene WiFi Manager</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: #fffafa;
+      color: #3d3034;
+    }
+
+    .wifi-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px;
+      border: 1px solid #eadcdf;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(185, 103, 134, 0.10);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #b96786;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: 0 0 25px;
+      color: #86767b;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dfcbd2;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #d98da8;
+      box-shadow: 0 0 0 3px rgba(217, 141, 168, 0.13);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #b96786;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a95776;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff5f8;
+      color: #86767b;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="wifi-card">
+    <h1>Paulene WiFi Setup</h1>
+    <p class="subtitle">Connect your ESP32 to your home WiFi</p>
+
+    <form action="/save" method="POST">
+      <label for="ssid">WiFi Name (SSID)</label>
+      <input
+        type="text"
+        id="ssid"
+        name="ssid"
+        placeholder="Enter your WiFi name"
+        required
+      >
+
+      <label for="password">WiFi Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your WiFi password"
+      >
+
+      <button type="submit">Save WiFi Settings</button>
+    </form>
+
+    <div class="note">
+      After saving, the ESP32 will restart and connect to your WiFi.
+      Check the Arduino Serial Monitor at 115200 baud to see its new IP address.
+    </div>
+  </main>
+</body>
+</html>
